@@ -1,0 +1,17 @@
+[
+  {"id": 1, "query": "checkout fails with HTTP 500 after release", "expectedSource": "payment-api-runbook.md"},
+  {"id": 2, "query": "how to roll back a bad deployment safely", "expectedSource": "deployment-rollback-guide.md"},
+  {"id": 3, "query": "corporate VPN keeps disconnecting every 10 minutes", "expectedSource": "vpn-troubleshooting.md"},
+  {"id": 4, "query": "SSO login returns 401 SAML assertion expired", "expectedSource": "sso-login-issues.md"},
+  {"id": 5, "query": "HikariPool connection is not available timeout", "expectedSource": "database-connection-pool-exhaustion.md"},
+  {"id": 6, "query": "previous payment outage caused by missing fraud check URL", "expectedSource": "postmortem-payment-outage.md"},
+  {"id": 7, "query": "PAYMENT_GATEWAY_URL environment variable missing", "expectedSource": "payment-api-runbook.md"},
+  {"id": 8, "query": "UDP 4500 packet drops on home router VPN", "expectedSource": "vpn-troubleshooting.md"},
+  {"id": 9, "query": "clock skew between IdP and application server", "expectedSource": "sso-login-issues.md"},
+  {"id": 10, "query": "idle in transaction queries exhausting Postgres pool", "expectedSource": "database-connection-pool-exhaustion.md"},
+  {"id": 11, "query": "revert stateless container image tag after 5xx spike", "expectedSource": "deployment-rollback-guide.md"},
+  {"id": 12, "query": "FRAUD_CHECK_URL unset in production", "expectedSource": "postmortem-payment-outage.md"},
+  {"id": 13, "query": "switch VPN client from UDP to TCP 443", "expectedSource": "vpn-troubleshooting.md"},
+  {"id": 14, "query": "clear stale SSO session cookies", "expectedSource": "sso-login-issues.md"},
+  {"id": 15, "query": "verify /actuator/health after container rollback", "expectedSource": "deployment-rollback-guide.md"}
+]

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Minimal POSIX Maven Wrapper script (only-script mode)
+set -e
+
+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROPS="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"
+DIST_URL=$(grep '^distributionUrl=' "$PROPS" | cut -d'=' -f2-)
+ZIP_NAME=$(basename "$DIST_URL")
+DIST_NAME=$(echo "$ZIP_NAME" | sed 's/-bin\.zip$//')
+DIST_DIR="$HOME/.m2/wrapper/dists/$DIST_NAME"
+MVN_BIN="$DIST_DIR/$DIST_NAME/bin/mvn"
+
+if [ ! -x "$MVN_BIN" ]; then
+  mkdir -p "$DIST_DIR"
+  TMP_ZIP="$DIST_DIR/$ZIP_NAME"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$DIST_URL" -o "$TMP_ZIP"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$DIST_URL" -O "$TMP_ZIP"
+  else
+    echo "Error: curl or wget is required to download Maven." >&2
+    exit 1
+  fi
+  unzip -q "$TMP_ZIP" -d "$DIST_DIR"
+  rm -f "$TMP_ZIP"
+fi
+
+exec "$MVN_BIN" "$@"
